@@ -268,7 +268,11 @@ class TradingContentGenerator {
 
         // Image checkbox
         document.getElementById('generateImage').addEventListener('change', (e) => {
-            document.getElementById('imageStyleGroup').style.display = e.target.checked ? 'block' : 'none';
+            const show = e.target.checked ? 'block' : 'none';
+            ['imageStyleGroup', 'imageFormatGroup', 'imageAccountGroup', 'imageInstructionsGroup'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = show;
+            });
         });
 
         // Concepts filters
@@ -690,15 +694,21 @@ class TradingContentGenerator {
         };
 
         // Set source data
+        const promptInstructions = document.getElementById('promptInstructions')?.value?.trim() || '';
         if (activeSource === 'concept' && this.selectedConcept) {
             payload.concept = this.selectedConcept;
             payload.topic = this.selectedConcept.term;
+            payload.customPrompt = promptInstructions;
         } else if (activeSource === 'news' && this.selectedNews) {
             payload.newsItem = this.selectedNews;
             payload.topic = this.selectedNews.title;
+            payload.customPrompt = promptInstructions;
         } else if (activeSource === 'custom') {
             payload.topic = document.getElementById('customTopic').value;
-            payload.customPrompt = document.getElementById('customPrompt').value;
+            const customDetails = document.getElementById('customPrompt').value?.trim() || '';
+            payload.customPrompt = [customDetails, promptInstructions].filter(Boolean).join('\n\n');
+        } else {
+            payload.customPrompt = promptInstructions;
         }
 
         if (!payload.topic && !payload.concept && !payload.newsItem) {
@@ -735,7 +745,9 @@ class TradingContentGenerator {
                 // Generate image if requested
                 if (generateImage) {
                     const topicForImage = payload.topic || this.selectedConcept?.term || this.selectedNews?.title || document.getElementById('customTopic')?.value;
-                    await this.generateImage(imageStyle, imageFormat, contentType, topicForImage);
+                    const accountHandle = document.getElementById('imageAccountHandle')?.value?.trim() || 'WENBOT_TRADING';
+                    const imageInstructions = document.getElementById('imageInstructions')?.value?.trim() || '';
+                    await this.generateImage(imageStyle, imageFormat, contentType, topicForImage, accountHandle, imageInstructions);
                 }
 
                 // Message selon le mode
@@ -783,7 +795,7 @@ class TradingContentGenerator {
         document.getElementById('wordCount').textContent = content.split(/\s+/).length;
     }
 
-    async generateImage(style, format = 'landscape', contentType = '', topicForImage = '') {
+    async generateImage(style, format = 'landscape', contentType = '', topicForImage = '', accountHandle = 'WENBOT_TRADING', imageInstructions = '') {
         const imageCard = document.getElementById('imageCard');
         const imagePreview = document.getElementById('imagePreview');
         
@@ -1027,9 +1039,21 @@ class TradingContentGenerator {
             // Watermark / Branding en bas à droite
             ctx.fillStyle = 'rgba(255,255,255,0.35)';
             ctx.font = '13px "Segoe UI", Inter, Arial, sans-serif';
-            const brandText = '@VotreCompte';
+            const handle = (accountHandle || 'WENBOT_TRADING').replace(/^@/, '');
+            const brandText = '@' + handle;
             const brandWidth = ctx.measureText(brandText).width;
             ctx.fillText(brandText, width - brandWidth - marginX, height - 30);
+
+            // Instructions personnalisées (ligne optionnelle au-dessus du watermark)
+            if (imageInstructions) {
+                ctx.font = 'italic 12px "Segoe UI", Inter, Arial, sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                const instLines = this.wrapText(ctx, imageInstructions, maxTextWidth);
+                const instY = height - 40;
+                instLines.slice(0, 2).forEach((line, i) => {
+                    ctx.fillText(line, marginX, instY + i * 18);
+                });
+            }
 
             // Ligne d'accent en bas
             const lineGradient = ctx.createLinearGradient(0, 0, width, 0);

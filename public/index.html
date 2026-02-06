@@ -306,13 +306,18 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Instructions supplémentaires (optionnel)</label>
-                                    <textarea id="customPrompt" class="form-textarea" rows="3" placeholder="Détails supplémentaires pour guider la génération..."></textarea>
+                                    <textarea id="customPrompt" class="form-textarea" rows="2" placeholder="Détails pour guider la génération..."></textarea>
                                 </div>
                             </div>
                         </div>
 
                         <div class="card">
                             <h3>Options</h3>
+                            <div class="form-group">
+                                <label><i class="fas fa-magic"></i> Instructions pour le prompt (optionnel)</label>
+                                <textarea id="promptInstructions" class="form-textarea" rows="2" placeholder="Ex: Ajouter une phrase d'accroche / Inclure un exemple chiffré / Adopter un ton plus accessible / Ajouter une mise en garde sur les risques..."></textarea>
+                                <small class="form-hint">Ces instructions sont appliquées en plus du sujet. Utile pour personnaliser le contenu généré.</small>
+                            </div>
                             <div class="form-group">
                                 <label><i class="fas fa-robot"></i> Modèle IA</label>
                                 <select id="modelSelect" class="form-select">
@@ -367,6 +372,15 @@
                                     <option value="square">Carré (1080x1080)</option>
                                     <option value="portrait">Portrait (1080x1350)</option>
                                 </select>
+                            </div>
+                            <div class="form-group" id="imageAccountGroup">
+                                <label>Compte Twitter/X (watermark)</label>
+                                <input type="text" id="imageAccountHandle" class="form-input" placeholder="WENBOT_TRADING" value="WENBOT_TRADING">
+                            </div>
+                            <div class="form-group" id="imageInstructionsGroup">
+                                <label>Instructions pour l'image (optionnel)</label>
+                                <textarea id="imageInstructions" class="form-textarea" rows="2" placeholder="Ex: Ajouter un slogan / Texte personnalisé à afficher / Accentuer l'exemple..."></textarea>
+                                <small class="form-hint">Personnalise le texte ou l'ambiance affichée sur l'image.</small>
                             </div>
                         </div>
 
