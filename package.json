@@ -1,0 +1,24 @@
+{
+  "name": "trading-content-generator",
+  "version": "1.0.0",
+  "description": "Générateur de contenu éducatif trading et économie pour X/Twitter",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "rss-parser": "^3.13.0",
+    "node-fetch": "^2.7.0",
+    "openai": "^4.28.0",
+    "dotenv": "^16.4.1"
+  },
+  "keywords": ["trading", "content-generator", "twitter", "education"],
+  "author": "",
+  "license": "MIT"
+}

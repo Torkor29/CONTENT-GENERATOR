@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Content Generator - Générateur de Contenu Éducatif</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>TradingHub</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="generator">
+                    <i class="fas fa-magic"></i>
+                    <span>Générateur</span>
+                </a>
+                <a href="#" class="nav-item" data-section="concepts">
+                    <i class="fas fa-book"></i>
+                    <span>Concepts</span>
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Veille</span>
+                </a>
+                <a href="#" class="nav-item" data-section="calendar">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendrier</span>
+                </a>
+                <a href="#" class="nav-item" data-section="library">
+                    <i class="fas fa-folder"></i>
+                    <span>Bibliothèque</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="api-status" id="apiStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>Mode Démo</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="Rechercher un concept, une news...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary" id="fetchTopics" title="Aller chercher de nouveaux sujets">
+                        <i class="fas fa-search-dollar"></i>
+                        <span>Chercher Topics</span>
+                    </button>
+                    <button class="btn btn-icon" id="refreshNews" title="Actualiser la veille">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn btn-primary" id="quickGenerate">
+                        <i class="fas fa-bolt"></i>
+                        Génération rapide
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section class="section active" id="dashboardSection">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Vue d'ensemble de votre générateur de contenu</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalConcepts">0</span>
+                            <span class="stat-label">Concepts disponibles</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalNews">0</span>
+                            <span class="stat-label">News en veille</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="generatedCount">0</span>
+                            <span class="stat-label">Contenus générés</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="upcomingEvents">0</span>
+                            <span class="stat-label">Événements à venir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions">
+                        <h3><i class="fas fa-bolt"></i> Actions rapides</h3>
+                        <div class="quick-action-grid">
+                            <button class="quick-action-btn" data-action="tweet-concept">
+                                <i class="fab fa-twitter"></i>
+                                <span>Tweet Concept</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="thread-education">
+                                <i class="fas fa-stream"></i>
+                                <span>Thread Éducatif</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="news-analysis">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Analyse News</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="article">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Article Complet</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent News -->
+                    <div class="card recent-news">
+                        <h3><i class="fas fa-rss"></i> Dernières actualités</h3>
+                        <div class="news-list" id="dashboardNews">
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Chargement...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trending Concepts -->
+                    <div class="card trending-concepts">
+                        <h3><i class="fas fa-fire"></i> Concepts populaires</h3>
+                        <div class="concept-chips" id="trendingConcepts">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Trending Topics from Web -->
+                    <div class="card trending-topics">
+                        <div class="card-header-actions">
+                            <h3><i class="fas fa-trending-up"></i> Sujets Tendance</h3>
+                            <button class="btn btn-sm btn-secondary" id="refreshTrending">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="trending-list" id="trendingTopics">
+                            <p class="text-muted">Cliquez sur "Chercher Topics" pour découvrir les sujets du moment</p>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="card upcoming-events">
+                        <h3><i class="fas fa-calendar"></i> Calendrier économique</h3>
+                        <div class="events-list" id="dashboardEvents">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generator Section -->
+            <section class="section" id="generatorSection">
+                <div class="section-header">
+                    <h1>Générateur de Contenu</h1>
+                    <p>Créez des tweets, threads et articles éducatifs</p>
+                </div>
+
+                <div class="generator-container">
+                    <!-- Generator Options -->
+                    <div class="generator-options">
+                        <div class="card">
+                            <h3>Type de contenu</h3>
+                            <div class="content-type-selector">
+                                <label class="type-option active">
+                                    <input type="radio" name="contentType" value="tweet" checked>
+                                    <div class="type-card">
+                                        <i class="fab fa-twitter"></i>
+                                        <span>Tweet</span>
+                                        <small>Éducatif court</small>
+                                    </div>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="contentType" value="thread">
+                                    <div class="type-card">
+                                        <i class="fas fa-stream"></i>
+                                        <span>Thread</span>
+                                        <small>7-9 tweets</small>
+                                    </div>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="contentType" value="article">
+                                    <div class="type-card">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>Article</span>
+                                        <small>1000-1500 mots</small>
+                                    </div>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="contentType" value="article_premium">
+                                    <div class="type-card">
+                                        <i class="fas fa-crown"></i>
+                                        <span>Article Premium</span>
+                                        <small>2000-3000 mots</small>
+                                    </div>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="contentType" value="news_analysis">
+                                    <div class="type-card">
+                                        <i class="fas fa-search-dollar"></i>
+                                        <span>Analyse News</span>
+                                        <small>Impact marchés</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Source du contenu</h3>
+                            <div class="source-tabs">
+                                <button class="source-tab active" data-source="concept">
+                                    <i class="fas fa-book"></i> Concept
+                                </button>
+                                <button class="source-tab" data-source="news">
+                                    <i class="fas fa-newspaper"></i> Actualité
+                                </button>
+                                <button class="source-tab" data-source="custom">
+                                    <i class="fas fa-edit"></i> Personnalisé
+                                </button>
+                            </div>
+
+                            <!-- Concept Source -->
+                            <div class="source-content active" id="conceptSource">
+                                <div class="form-group">
+                                    <label>Catégorie</label>
+                                    <select id="conceptCategory" class="form-select">
+                                        <option value="trading_basics">Bases du Trading</option>
+                                        <option value="macroeconomics">Macroéconomie</option>
+                                        <option value="microeconomics">Microéconomie</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Concept</label>
+                                    <select id="conceptSelect" class="form-select">
+                                        <!-- Filled by JS -->
+                                    </select>
+                                </div>
+                                <div class="concept-preview" id="conceptPreview">
+                                    <!-- Concept details -->
+                                </div>
+                            </div>
+
+                            <!-- News Source -->
+                            <div class="source-content" id="newsSource">
+                                <div class="form-group">
+                                    <label>Sélectionner une actualité</label>
+                                    <div class="news-selector" id="newsSelector">
+                                        <div class="loading">
+                                            <i class="fas fa-spinner fa-spin"></i>
+                                            Chargement des news...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Source -->
+                            <div class="source-content" id="customSource">
+                                <div class="form-group">
+                                    <label>Sujet personnalisé</label>
+                                    <input type="text" id="customTopic" class="form-input" placeholder="Ex: L'impact des taux d'intérêt sur le marché">
+                                </div>
+                                <div class="form-group">
+                                    <label>Instructions supplémentaires (optionnel)</label>
+                                    <textarea id="customPrompt" class="form-textarea" rows="3" placeholder="Détails supplémentaires pour guider la génération..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Options</h3>
+                            <div class="form-group">
+                                <label><i class="fas fa-robot"></i> Modèle IA</label>
+                                <select id="modelSelect" class="form-select">
+                                    <option value="gemini-2.0-flash" selected>Gemini 2.0 Flash (Rapide)</option>
+                                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (Équilibré)</option>
+                                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (Qualité max)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-globe"></i> Langue du contenu</label>
+                                <select id="languageSelect" class="form-select">
+                                    <option value="français">🇫🇷 Français</option>
+                                    <option value="english">🇬🇧 English</option>
+                                    <option value="español">🇪🇸 Español</option>
+                                    <option value="deutsch">🇩🇪 Deutsch</option>
+                                    <option value="italiano">🇮🇹 Italiano</option>
+                                    <option value="português">🇵🇹 Português</option>
+                                    <option value="العربية">🇸🇦 العربية</option>
+                                    <option value="中文">🇨🇳 中文</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Ton</label>
+                                <select id="toneSelect" class="form-select">
+                                    <option value="professionnel et précis" selected>Professionnel & Précis</option>
+                                    <option value="expert et technique">Expert & Technique</option>
+                                    <option value="pédagogique et accessible">Pédagogique & Accessible</option>
+                                    <option value="analytique et factuel">Analytique & Factuel</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="generateImage" checked>
+                                    <span>Générer une image pour X/Twitter</span>
+                                </label>
+                            </div>
+                            <div class="form-group" id="imageStyleGroup">
+                                <label>Style d'image</label>
+                                <select id="imageStyle" class="form-select">
+                                    <option value="professional">Professionnel</option>
+                                    <option value="modern">Moderne</option>
+                                    <option value="crypto">Crypto</option>
+                                    <option value="forex">Forex</option>
+                                    <option value="education">Éducation</option>
+                                    <option value="dark">Dark Premium</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="imageFormatGroup">
+                                <label>Format image X</label>
+                                <select id="imageFormat" class="form-select">
+                                    <option value="landscape">Paysage (1200x675) - Recommandé</option>
+                                    <option value="square">Carré (1080x1080)</option>
+                                    <option value="portrait">Portrait (1080x1350)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-large btn-generate" id="generateBtn">
+                            <i class="fas fa-magic"></i>
+                            Générer le contenu
+                        </button>
+                    </div>
+
+                    <!-- Generator Output -->
+                    <div class="generator-output">
+                        <div class="card output-card">
+                            <div class="output-header">
+                                <h3><i class="fas fa-file-alt"></i> Contenu généré</h3>
+                                <div class="output-actions">
+                                    <button class="btn btn-icon" id="copyContent" title="Copier">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn btn-icon" id="saveContent" title="Sauvegarder">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                    <button class="btn btn-icon" id="regenerateContent" title="Régénérer">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="output-content" id="outputContent">
+                                <div class="output-placeholder">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <p>Sélectionnez vos options et cliquez sur "Générer" pour créer du contenu</p>
+                                </div>
+                            </div>
+                            <div class="output-meta" id="outputMeta" style="display: none;">
+                                <span class="char-count"><i class="fas fa-text-width"></i> <span id="charCount">0</span> caractères</span>
+                                <span class="word-count"><i class="fas fa-font"></i> <span id="wordCount">0</span> mots</span>
+                            </div>
+                        </div>
+
+                        <div class="card image-card" id="imageCard" style="display: none;">
+                            <div class="output-header">
+                                <h3><i class="fas fa-image"></i> Image générée</h3>
+                                <div class="output-actions">
+                                    <button class="btn btn-icon" id="downloadImage" title="Télécharger">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="image-preview" id="imagePreview">
+                                <!-- Generated image -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Concepts Section -->
+            <section class="section" id="conceptsSection">
+                <div class="section-header">
+                    <h1>Bibliothèque de Concepts</h1>
+                    <p>Explorez tous les concepts de trading et d'économie</p>
+                </div>
+
+                <div class="concepts-filters">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-category="all">Tous</button>
+                        <button class="filter-btn" data-category="trading_basics">Trading</button>
+                        <button class="filter-btn" data-category="macroeconomics">Macro</button>
+                        <button class="filter-btn" data-category="microeconomics">Micro</button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="difficultyFilter" class="form-select small">
+                            <option value="all">Tous niveaux</option>
+                            <option value="débutant">Débutant</option>
+                            <option value="intermédiaire">Intermédiaire</option>
+                            <option value="avancé">Avancé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="concepts-grid" id="conceptsGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section class="section" id="newsSection">
+                <div class="section-header">
+                    <h1>Veille Économique</h1>
+                    <p>Actualités en temps réel pour votre contenu</p>
+                </div>
+
+                <div class="news-filters">
+                    <button class="filter-btn active" data-category="all">Toutes</button>
+                    <button class="filter-btn" data-category="general">Général</button>
+                    <button class="filter-btn" data-category="markets">Marchés</button>
+                    <button class="filter-btn" data-category="crypto">Crypto</button>
+                    <button class="filter-btn" data-category="forex">Forex</button>
+                    <button class="filter-btn" data-category="central_bank">Banques Centrales</button>
+                </div>
+
+                <div class="news-grid" id="newsGrid">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Chargement de la veille...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="section" id="calendarSection">
+                <div class="section-header">
+                    <h1>Calendrier Économique</h1>
+                    <p>Événements économiques à surveiller</p>
+                </div>
+
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <button class="btn btn-icon" id="prevWeek">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentWeek">Cette semaine</h3>
+                        <button class="btn btn-icon" id="nextWeek">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-events" id="calendarEvents">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <div class="calendar-legend">
+                    <span class="legend-item high"><i class="fas fa-circle"></i> Impact élevé</span>
+                    <span class="legend-item medium"><i class="fas fa-circle"></i> Impact moyen</span>
+                    <span class="legend-item low"><i class="fas fa-circle"></i> Impact faible</span>
+                </div>
+            </section>
+
+            <!-- Library Section -->
+            <section class="section" id="librarySection">
+                <div class="section-header">
+                    <h1>Ma Bibliothèque</h1>
+                    <p>Contenus sauvegardés et générés</p>
+                </div>
+
+                <div class="library-tabs">
+                    <button class="library-tab active" data-tab="saved">
+                        <i class="fas fa-bookmark"></i> Sauvegardés
+                    </button>
+                    <button class="library-tab" data-tab="history">
+                        <i class="fas fa-history"></i> Historique
+                    </button>
+                </div>
+
+                <div class="library-content" id="libraryContent">
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <p>Aucun contenu sauvegardé</p>
+                        <small>Les contenus que vous sauvegardez apparaîtront ici</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Quick Generate Modal -->
+    <div class="modal" id="quickGenerateModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Génération Rapide</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="quick-options">
+                    <button class="quick-option" data-quick="random-concept">
+                        <i class="fas fa-random"></i>
+                        <span>Concept aléatoire</span>
+                        <small>Tweet sur un concept au hasard</small>
+                    </button>
+                    <button class="quick-option" data-quick="latest-news">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Dernière actualité</span>
+                        <small>Analyse de la news la plus récente</small>
+                    </button>
+                    <button class="quick-option" data-quick="daily-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Astuce du jour</span>
+                        <small>Tweet conseil trading</small>
+                    </button>
+                    <button class="quick-option" data-quick="thread-beginner">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Thread débutant</span>
+                        <small>Concept de base expliqué</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Concept Detail Modal -->
+    <div class="modal" id="conceptModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="conceptModalTitle">Concept</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="conceptModalBody">
+                <!-- Concept details -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn">Fermer</button>
+                <button class="btn btn-primary" id="generateFromConcept">
+                    <i class="fas fa-magic"></i> Générer du contenu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

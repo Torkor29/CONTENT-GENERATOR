@@ -1,0 +1,553 @@
+{
+  "trading_basics": [
+    {
+      "id": "tp",
+      "term": "Take Profit (TP)",
+      "definition": "Ordre de clôture automatique d'une position lorsque le prix atteint un niveau de profit prédéfini.",
+      "example": "Si vous achetez BTC à 40 000$ avec un TP à 42 000$, votre position se fermera automatiquement avec 2000$ de gain.",
+      "category": "Gestion des ordres",
+      "difficulty": "débutant",
+      "keywords": ["ordre", "profit", "automatique", "clôture"]
+    },
+    {
+      "id": "sl",
+      "term": "Stop Loss (SL)",
+      "definition": "Ordre de protection qui ferme automatiquement une position lorsque le prix atteint un niveau de perte prédéfini.",
+      "example": "Achat BTC à 40 000$ avec SL à 38 000$ = perte maximale limitée à 2000$.",
+      "category": "Gestion du risque",
+      "difficulty": "débutant",
+      "keywords": ["risque", "protection", "perte", "ordre"]
+    },
+    {
+      "id": "short",
+      "term": "Short (Vente à découvert)",
+      "definition": "Position qui permet de profiter de la baisse d'un actif. Vous vendez un actif que vous ne possédez pas, pour le racheter moins cher.",
+      "example": "Short BTC à 40 000$, rachat à 35 000$ = 5000$ de profit sur la baisse.",
+      "category": "Types de positions",
+      "difficulty": "débutant",
+      "keywords": ["baisse", "vente", "bearish", "position"]
+    },
+    {
+      "id": "long",
+      "term": "Long (Position acheteuse)",
+      "definition": "Position classique qui consiste à acheter un actif en espérant que son prix monte.",
+      "example": "Long BTC à 40 000$, revente à 45 000$ = 5000$ de profit.",
+      "category": "Types de positions",
+      "difficulty": "débutant",
+      "keywords": ["achat", "hausse", "bullish", "position"]
+    },
+    {
+      "id": "spread",
+      "term": "Spread",
+      "definition": "Différence entre le prix d'achat (ask) et le prix de vente (bid) d'un actif. C'est le coût caché de chaque trade.",
+      "example": "Si bid = 39 990$ et ask = 40 010$, le spread est de 20$ (0.05%).",
+      "category": "Coûts de trading",
+      "difficulty": "débutant",
+      "keywords": ["coût", "bid", "ask", "commission"]
+    },
+    {
+      "id": "leverage",
+      "term": "Levier (Leverage)",
+      "definition": "Multiplicateur qui permet de trader avec plus de capital que ce que vous possédez. Amplifie gains ET pertes.",
+      "example": "Avec 1000$ et un levier x10, vous tradez comme si vous aviez 10 000$. Un mouvement de 1% = 10% pour vous.",
+      "category": "Gestion du risque",
+      "difficulty": "intermédiaire",
+      "keywords": ["multiplicateur", "marge", "risque", "amplification"]
+    },
+    {
+      "id": "margin",
+      "term": "Marge (Margin)",
+      "definition": "Capital requis pour ouvrir et maintenir une position avec levier. C'est votre garantie auprès du broker.",
+      "example": "Pour ouvrir une position de 10 000$ avec levier x10, vous devez déposer 1000$ de marge.",
+      "category": "Gestion du risque",
+      "difficulty": "intermédiaire",
+      "keywords": ["garantie", "levier", "capital", "dépôt"]
+    },
+    {
+      "id": "liquidation",
+      "term": "Liquidation",
+      "definition": "Fermeture forcée d'une position lorsque les pertes atteignent un seuil critique et que la marge est insuffisante.",
+      "example": "Position de 10 000$ avec 1000$ de marge. Si les pertes dépassent ~1000$, liquidation automatique.",
+      "category": "Gestion du risque",
+      "difficulty": "intermédiaire",
+      "keywords": ["forcé", "perte", "marge", "fermeture"]
+    },
+    {
+      "id": "pip",
+      "term": "Pip",
+      "definition": "Plus petite unité de variation de prix sur le Forex. Généralement la 4ème décimale (0.0001).",
+      "example": "EUR/USD passe de 1.0850 à 1.0851 = mouvement de 1 pip.",
+      "category": "Mesures",
+      "difficulty": "débutant",
+      "keywords": ["forex", "variation", "unité", "prix"]
+    },
+    {
+      "id": "lot",
+      "term": "Lot",
+      "definition": "Unité de mesure standardisée pour le volume d'une transaction. 1 lot standard = 100 000 unités de la devise de base.",
+      "example": "1 lot EUR/USD = 100 000€. Mini lot = 10 000€. Micro lot = 1 000€.",
+      "category": "Mesures",
+      "difficulty": "débutant",
+      "keywords": ["volume", "taille", "position", "unité"]
+    },
+    {
+      "id": "rr",
+      "term": "Risk/Reward Ratio (R:R)",
+      "definition": "Rapport entre le risque pris (SL) et le gain potentiel (TP). Indicateur clé de la qualité d'un trade.",
+      "example": "SL à 50$ de perte, TP à 150$ de gain = R:R de 1:3. Excellent ratio!",
+      "category": "Gestion du risque",
+      "difficulty": "intermédiaire",
+      "keywords": ["ratio", "risque", "récompense", "stratégie"]
+    },
+    {
+      "id": "slippage",
+      "term": "Slippage",
+      "definition": "Différence entre le prix attendu et le prix réel d'exécution d'un ordre. Fréquent en période de forte volatilité.",
+      "example": "Ordre d'achat à 100$, exécuté à 100.50$ = slippage de 0.50$.",
+      "category": "Exécution",
+      "difficulty": "intermédiaire",
+      "keywords": ["exécution", "prix", "volatilité", "écart"]
+    },
+    {
+      "id": "market_order",
+      "term": "Ordre au marché (Market Order)",
+      "definition": "Ordre exécuté immédiatement au meilleur prix disponible. Rapide mais sans garantie de prix.",
+      "example": "Vous cliquez 'Acheter' : ordre exécuté instantanément au prix du moment.",
+      "category": "Types d'ordres",
+      "difficulty": "débutant",
+      "keywords": ["instantané", "exécution", "prix", "immédiat"]
+    },
+    {
+      "id": "limit_order",
+      "term": "Ordre limite (Limit Order)",
+      "definition": "Ordre d'achat/vente à un prix spécifique ou meilleur. S'exécute uniquement si le prix est atteint.",
+      "example": "Limite d'achat BTC à 38 000$ : ordre ne s'exécute que si BTC descend à 38 000$.",
+      "category": "Types d'ordres",
+      "difficulty": "débutant",
+      "keywords": ["prix", "spécifique", "conditionnel", "attente"]
+    },
+    {
+      "id": "volatility",
+      "term": "Volatilité",
+      "definition": "Mesure de l'amplitude des variations de prix. Forte volatilité = grands mouvements, opportunités et risques accrus.",
+      "example": "BTC volatilité 5%/jour vs Or 0.5%/jour : BTC est 10x plus volatil.",
+      "category": "Analyse",
+      "difficulty": "intermédiaire",
+      "keywords": ["variation", "risque", "mouvement", "amplitude"]
+    },
+    {
+      "id": "support",
+      "term": "Support",
+      "definition": "Niveau de prix où la demande est suffisamment forte pour stopper/inverser une baisse. Zone d'achat potentielle.",
+      "example": "BTC rebondit 3 fois sur 35 000$ = support solide à ce niveau.",
+      "category": "Analyse technique",
+      "difficulty": "intermédiaire",
+      "keywords": ["niveau", "demande", "rebond", "plancher"]
+    },
+    {
+      "id": "resistance",
+      "term": "Résistance",
+      "definition": "Niveau de prix où l'offre est suffisamment forte pour stopper/inverser une hausse. Zone de vente potentielle.",
+      "example": "BTC bloque 3 fois à 45 000$ = résistance forte à ce niveau.",
+      "category": "Analyse technique",
+      "difficulty": "intermédiaire",
+      "keywords": ["niveau", "offre", "plafond", "blocage"]
+    },
+    {
+      "id": "breakout",
+      "term": "Breakout (Cassure)",
+      "definition": "Mouvement de prix qui traverse un support ou une résistance avec force, souvent accompagné d'un fort volume.",
+      "example": "BTC casse les 45 000$ avec volume x3 = breakout haussier, continuation probable.",
+      "category": "Analyse technique",
+      "difficulty": "intermédiaire",
+      "keywords": ["cassure", "volume", "momentum", "tendance"]
+    },
+    {
+      "id": "bull_market",
+      "term": "Bull Market (Marché haussier)",
+      "definition": "Période prolongée de hausse des prix, caractérisée par l'optimisme et la confiance des investisseurs.",
+      "example": "2020-2021 crypto : BTC passe de 10 000$ à 69 000$ = bull market.",
+      "category": "Cycles de marché",
+      "difficulty": "débutant",
+      "keywords": ["hausse", "optimisme", "tendance", "bullish"]
+    },
+    {
+      "id": "bear_market",
+      "term": "Bear Market (Marché baissier)",
+      "definition": "Période prolongée de baisse des prix (généralement -20% ou plus), caractérisée par le pessimisme.",
+      "example": "2022 crypto : BTC passe de 69 000$ à 15 000$ = bear market.",
+      "category": "Cycles de marché",
+      "difficulty": "débutant",
+      "keywords": ["baisse", "pessimisme", "tendance", "bearish"]
+    },
+    {
+      "id": "dca",
+      "term": "DCA (Dollar Cost Averaging)",
+      "definition": "Stratégie d'investissement consistant à acheter régulièrement un montant fixe, quel que soit le prix.",
+      "example": "Acheter 100€ de BTC chaque semaine, peu importe si le prix monte ou descend.",
+      "category": "Stratégies",
+      "difficulty": "débutant",
+      "keywords": ["régulier", "investissement", "lissage", "stratégie"]
+    },
+    {
+      "id": "fomo",
+      "term": "FOMO (Fear Of Missing Out)",
+      "definition": "Peur de manquer une opportunité. Émotion qui pousse à acheter impulsivement lors de hausses rapides.",
+      "example": "BTC monte de 20% en 2h, vous achetez par peur de rater le train = FOMO.",
+      "category": "Psychologie",
+      "difficulty": "débutant",
+      "keywords": ["émotion", "peur", "impulsion", "psychologie"]
+    },
+    {
+      "id": "fud",
+      "term": "FUD (Fear, Uncertainty, Doubt)",
+      "definition": "Peur, incertitude et doute. Informations négatives (vraies ou fausses) qui créent la panique sur les marchés.",
+      "example": "Rumeur de régulation → panique → vente massive = effet du FUD.",
+      "category": "Psychologie",
+      "difficulty": "débutant",
+      "keywords": ["peur", "panique", "information", "manipulation"]
+    },
+    {
+      "id": "hodl",
+      "term": "HODL",
+      "definition": "Stratégie consistant à conserver ses actifs sur le long terme, indépendamment des fluctuations. Originalement une faute de frappe de 'hold'.",
+      "example": "Acheter BTC et ne jamais vendre pendant 5 ans = HODL.",
+      "category": "Stratégies",
+      "difficulty": "débutant",
+      "keywords": ["long terme", "conservation", "patience", "stratégie"]
+    },
+    {
+      "id": "atr",
+      "term": "ATR (Average True Range)",
+      "definition": "Indicateur de volatilité qui mesure l'amplitude moyenne des mouvements de prix sur une période donnée.",
+      "example": "ATR de 500$ sur BTC = mouvement moyen de 500$ par période.",
+      "category": "Indicateurs",
+      "difficulty": "avancé",
+      "keywords": ["volatilité", "indicateur", "amplitude", "technique"]
+    },
+    {
+      "id": "rsi",
+      "term": "RSI (Relative Strength Index)",
+      "definition": "Indicateur de momentum oscillant entre 0 et 100. >70 = suracheté, <30 = survendu.",
+      "example": "RSI BTC à 85 = très suracheté, correction probable à court terme.",
+      "category": "Indicateurs",
+      "difficulty": "intermédiaire",
+      "keywords": ["momentum", "indicateur", "suracheté", "survendu"]
+    },
+    {
+      "id": "ma",
+      "term": "Moyenne Mobile (MA)",
+      "definition": "Indicateur qui lisse les prix sur une période donnée pour identifier la tendance générale.",
+      "example": "MA 200 jours = moyenne des prix des 200 derniers jours. Prix au-dessus = tendance haussière.",
+      "category": "Indicateurs",
+      "difficulty": "intermédiaire",
+      "keywords": ["tendance", "lissage", "indicateur", "technique"]
+    },
+    {
+      "id": "order_book",
+      "term": "Carnet d'ordres (Order Book)",
+      "definition": "Liste en temps réel de tous les ordres d'achat (bids) et de vente (asks) en attente sur un actif.",
+      "example": "Gros mur d'achat à 40 000$ = beaucoup d'ordres d'achat à ce prix = support potentiel.",
+      "category": "Structure de marché",
+      "difficulty": "intermédiaire",
+      "keywords": ["ordres", "bid", "ask", "liquidité"]
+    },
+    {
+      "id": "liquidity",
+      "term": "Liquidité",
+      "definition": "Facilité à acheter/vendre un actif sans impacter significativement son prix. Plus de liquidité = meilleure exécution.",
+      "example": "BTC très liquide (facile à trader) vs altcoin obscur (slippage important).",
+      "category": "Structure de marché",
+      "difficulty": "intermédiaire",
+      "keywords": ["volume", "profondeur", "exécution", "marché"]
+    },
+    {
+      "id": "whale",
+      "term": "Whale (Baleine)",
+      "definition": "Investisseur possédant une quantité massive d'un actif, capable d'influencer les prix par ses transactions.",
+      "example": "Wallet détenant 10 000 BTC = whale. Ses mouvements sont surveillés.",
+      "category": "Acteurs du marché",
+      "difficulty": "débutant",
+      "keywords": ["gros porteur", "influence", "manipulation", "volume"]
+    }
+  ],
+  "macroeconomics": [
+    {
+      "id": "pib",
+      "term": "PIB (Produit Intérieur Brut)",
+      "definition": "Valeur totale de tous les biens et services produits dans un pays sur une période donnée. Indicateur clé de la santé économique.",
+      "example": "PIB France 2023 ≈ 2 800 milliards €. Croissance de 2% = économie en expansion.",
+      "category": "Indicateurs économiques",
+      "difficulty": "débutant",
+      "keywords": ["croissance", "économie", "production", "richesse"]
+    },
+    {
+      "id": "inflation",
+      "term": "Inflation",
+      "definition": "Hausse généralisée et durable des prix, entraînant une perte de pouvoir d'achat de la monnaie.",
+      "example": "Inflation 5% : ce qui coûtait 100€ l'an dernier coûte 105€ aujourd'hui.",
+      "category": "Prix et monnaie",
+      "difficulty": "débutant",
+      "keywords": ["prix", "pouvoir d'achat", "monnaie", "hausse"]
+    },
+    {
+      "id": "deflation",
+      "term": "Déflation",
+      "definition": "Baisse généralisée et durable des prix. Peut sembler positive mais est souvent signe de crise économique.",
+      "example": "Japon années 90-2000 : prix en baisse → consommateurs attendent → économie stagne.",
+      "category": "Prix et monnaie",
+      "difficulty": "intermédiaire",
+      "keywords": ["prix", "baisse", "crise", "stagnation"]
+    },
+    {
+      "id": "taux_interet",
+      "term": "Taux d'intérêt directeur",
+      "definition": "Taux fixé par la banque centrale auquel les banques commerciales peuvent emprunter. Outil majeur de politique monétaire.",
+      "example": "Fed monte les taux de 0% à 5% → emprunter coûte plus cher → moins d'investissement → inflation baisse.",
+      "category": "Politique monétaire",
+      "difficulty": "intermédiaire",
+      "keywords": ["banque centrale", "emprunt", "monétaire", "Fed"]
+    },
+    {
+      "id": "qe",
+      "term": "Quantitative Easing (QE)",
+      "definition": "Politique monétaire où la banque centrale achète massivement des actifs pour injecter des liquidités dans l'économie.",
+      "example": "2020 : Fed injecte des trillions $ via QE → marchés montent, dollar baisse.",
+      "category": "Politique monétaire",
+      "difficulty": "avancé",
+      "keywords": ["liquidité", "banque centrale", "injection", "assouplissement"]
+    },
+    {
+      "id": "qt",
+      "term": "Quantitative Tightening (QT)",
+      "definition": "Politique monétaire inverse du QE : la banque centrale réduit son bilan en vendant des actifs ou en ne renouvelant pas ses positions.",
+      "example": "2022-2023 : Fed fait du QT → moins de liquidités → pression baissière sur les actifs risqués.",
+      "category": "Politique monétaire",
+      "difficulty": "avancé",
+      "keywords": ["resserrement", "liquidité", "banque centrale", "bilan"]
+    },
+    {
+      "id": "chomage",
+      "term": "Taux de chômage",
+      "definition": "Pourcentage de la population active sans emploi mais en recherche active. Indicateur clé du marché du travail.",
+      "example": "Chômage US à 3.5% = quasi plein emploi. À 10% = récession probable.",
+      "category": "Emploi",
+      "difficulty": "débutant",
+      "keywords": ["emploi", "travail", "économie", "indicateur"]
+    },
+    {
+      "id": "nfp",
+      "term": "NFP (Non-Farm Payrolls)",
+      "definition": "Rapport mensuel US sur les créations d'emplois hors secteur agricole. Un des indicateurs les plus surveillés au monde.",
+      "example": "NFP +300k = forte création d'emplois = économie solide = Fed peut monter les taux.",
+      "category": "Emploi",
+      "difficulty": "intermédiaire",
+      "keywords": ["emploi", "USA", "indicateur", "marché"]
+    },
+    {
+      "id": "recession",
+      "term": "Récession",
+      "definition": "Période de contraction économique, généralement définie par 2 trimestres consécutifs de PIB négatif.",
+      "example": "2008-2009 : crise financière → récession mondiale → chômage explose, marchés s'effondrent.",
+      "category": "Cycles économiques",
+      "difficulty": "débutant",
+      "keywords": ["contraction", "crise", "PIB", "négatif"]
+    },
+    {
+      "id": "stagflation",
+      "term": "Stagflation",
+      "definition": "Situation rare combinant stagnation économique (faible croissance) et forte inflation. Très difficile à combattre.",
+      "example": "Années 70 : chocs pétroliers → prix montent + croissance faible = stagflation.",
+      "category": "Cycles économiques",
+      "difficulty": "avancé",
+      "keywords": ["stagnation", "inflation", "crise", "rare"]
+    },
+    {
+      "id": "balance_commerciale",
+      "term": "Balance commerciale",
+      "definition": "Différence entre les exportations et importations d'un pays. Positive = excédent, négative = déficit.",
+      "example": "Allemagne exporte plus qu'elle importe = excédent commercial = devise forte.",
+      "category": "Commerce international",
+      "difficulty": "intermédiaire",
+      "keywords": ["export", "import", "commerce", "devise"]
+    },
+    {
+      "id": "dette_publique",
+      "term": "Dette publique",
+      "definition": "Total des emprunts de l'État. Souvent exprimée en % du PIB pour comparaison internationale.",
+      "example": "Dette France ≈ 110% du PIB. Japon ≈ 260%. USA ≈ 120%.",
+      "category": "Finances publiques",
+      "difficulty": "intermédiaire",
+      "keywords": ["État", "emprunt", "PIB", "budget"]
+    },
+    {
+      "id": "cpi",
+      "term": "CPI (Consumer Price Index)",
+      "definition": "Indice des prix à la consommation. Mesure l'évolution du coût d'un panier de biens et services typique.",
+      "example": "CPI +0.4% mensuel = prix ont augmenté de 0.4% ce mois = inflation.",
+      "category": "Prix et monnaie",
+      "difficulty": "intermédiaire",
+      "keywords": ["inflation", "prix", "consommation", "indicateur"]
+    },
+    {
+      "id": "pmi",
+      "term": "PMI (Purchasing Managers Index)",
+      "definition": "Indicateur avancé basé sur des enquêtes auprès des directeurs d'achats. >50 = expansion, <50 = contraction.",
+      "example": "PMI manufacturier à 52 = secteur en légère expansion. À 45 = contraction inquiétante.",
+      "category": "Indicateurs avancés",
+      "difficulty": "intermédiaire",
+      "keywords": ["enquête", "expansion", "contraction", "prévision"]
+    },
+    {
+      "id": "yield_curve",
+      "term": "Courbe des taux (Yield Curve)",
+      "definition": "Graphique des rendements obligataires selon leur maturité. Une inversion (taux courts > taux longs) annonce souvent une récession.",
+      "example": "2022 : courbe inversée = marché anticipe récession dans 12-18 mois.",
+      "category": "Marchés obligataires",
+      "difficulty": "avancé",
+      "keywords": ["obligations", "rendement", "récession", "prédiction"]
+    }
+  ],
+  "microeconomics": [
+    {
+      "id": "offre_demande",
+      "term": "Loi de l'offre et la demande",
+      "definition": "Principe fondamental : le prix d'équilibre se forme à l'intersection de l'offre (vendeurs) et la demande (acheteurs).",
+      "example": "iPhone rare à la sortie : demande > offre → prix revente explose. 6 mois après : équilibre.",
+      "category": "Fondamentaux",
+      "difficulty": "débutant",
+      "keywords": ["prix", "équilibre", "marché", "fondamental"]
+    },
+    {
+      "id": "elasticite",
+      "term": "Élasticité-prix",
+      "definition": "Mesure de la sensibilité de la demande aux variations de prix. Élastique = très sensible, inélastique = peu sensible.",
+      "example": "Essence inélastique : +20% prix → -5% demande. Vacances élastique : +20% prix → -30% demande.",
+      "category": "Demande",
+      "difficulty": "intermédiaire",
+      "keywords": ["sensibilité", "prix", "demande", "variation"]
+    },
+    {
+      "id": "cout_opportunite",
+      "term": "Coût d'opportunité",
+      "definition": "Valeur de la meilleure alternative à laquelle on renonce en faisant un choix. Concept clé de la prise de décision.",
+      "example": "Investir 10k€ en BTC = renoncer aux 3% garantis du livret A = coût d'opportunité.",
+      "category": "Décision",
+      "difficulty": "intermédiaire",
+      "keywords": ["choix", "alternative", "décision", "valeur"]
+    },
+    {
+      "id": "utilite_marginale",
+      "term": "Utilité marginale décroissante",
+      "definition": "Chaque unité supplémentaire consommée apporte moins de satisfaction que la précédente.",
+      "example": "1ère pizza = délicieuse. 2ème = bonne. 3ème = trop. 4ème = écœurant.",
+      "category": "Consommation",
+      "difficulty": "intermédiaire",
+      "keywords": ["satisfaction", "consommation", "décroissant", "unité"]
+    },
+    {
+      "id": "economie_echelle",
+      "term": "Économies d'échelle",
+      "definition": "Réduction du coût unitaire quand la production augmente. Avantage des grandes entreprises.",
+      "example": "Amazon livre 1 million de colis/jour → coût par colis très faible vs petit concurrent.",
+      "category": "Production",
+      "difficulty": "intermédiaire",
+      "keywords": ["coût", "production", "taille", "efficacité"]
+    },
+    {
+      "id": "monopole",
+      "term": "Monopole",
+      "definition": "Marché dominé par un seul vendeur qui peut fixer les prix. Généralement régulé car néfaste pour les consommateurs.",
+      "example": "SNCF sur les lignes TGV (historiquement) = monopole = prix élevés.",
+      "category": "Structures de marché",
+      "difficulty": "débutant",
+      "keywords": ["unique", "vendeur", "prix", "domination"]
+    },
+    {
+      "id": "oligopole",
+      "term": "Oligopole",
+      "definition": "Marché dominé par quelques grandes entreprises qui peuvent s'entendre tacitement sur les prix.",
+      "example": "Téléphonie mobile FR : Orange, SFR, Bouygues, Free = oligopole à 4.",
+      "category": "Structures de marché",
+      "difficulty": "intermédiaire",
+      "keywords": ["quelques", "entreprises", "entente", "marché"]
+    },
+    {
+      "id": "concurrence_parfaite",
+      "term": "Concurrence parfaite",
+      "definition": "Marché théorique avec nombreux acheteurs/vendeurs, produits identiques, information parfaite. Aucune influence sur les prix.",
+      "example": "Marché du blé se rapproche de la concurrence parfaite : beaucoup de producteurs, produit standardisé.",
+      "category": "Structures de marché",
+      "difficulty": "intermédiaire",
+      "keywords": ["théorique", "nombreux", "prix", "marché"]
+    },
+    {
+      "id": "externalite",
+      "term": "Externalité",
+      "definition": "Effet d'une activité économique sur des tiers non impliqués dans la transaction. Peut être positive ou négative.",
+      "example": "Usine polluante = externalité négative. Voisin qui entretient son jardin = externalité positive.",
+      "category": "Défaillances de marché",
+      "difficulty": "intermédiaire",
+      "keywords": ["effet", "tiers", "impact", "société"]
+    },
+    {
+      "id": "bien_public",
+      "term": "Bien public",
+      "definition": "Bien non-rival (consommation par un n'empêche pas les autres) et non-excluable (impossible d'en exclure quelqu'un).",
+      "example": "Éclairage public, défense nationale = biens publics purs. Financés par l'impôt.",
+      "category": "Types de biens",
+      "difficulty": "intermédiaire",
+      "keywords": ["collectif", "non-rival", "État", "impôt"]
+    },
+    {
+      "id": "asymetrie_information",
+      "term": "Asymétrie d'information",
+      "definition": "Situation où une partie possède plus d'informations que l'autre dans une transaction. Source de défaillance de marché.",
+      "example": "Vendeur de voiture d'occasion connaît les défauts cachés, pas l'acheteur = asymétrie.",
+      "category": "Défaillances de marché",
+      "difficulty": "avancé",
+      "keywords": ["information", "déséquilibre", "transaction", "marché"]
+    },
+    {
+      "id": "prix_plancher",
+      "term": "Prix plancher",
+      "definition": "Prix minimum légal imposé par l'État, au-dessus du prix d'équilibre. Crée généralement un surplus.",
+      "example": "SMIC = prix plancher du travail. Peut créer du chômage si trop élevé.",
+      "category": "Intervention de l'État",
+      "difficulty": "intermédiaire",
+      "keywords": ["minimum", "légal", "État", "surplus"]
+    },
+    {
+      "id": "prix_plafond",
+      "term": "Prix plafond",
+      "definition": "Prix maximum légal imposé par l'État, en dessous du prix d'équilibre. Crée généralement une pénurie.",
+      "example": "Loyers encadrés = prix plafond. Peut créer pénurie de logements.",
+      "category": "Intervention de l'État",
+      "difficulty": "intermédiaire",
+      "keywords": ["maximum", "légal", "État", "pénurie"]
+    }
+  ],
+  "news_templates": {
+    "rate_decision": {
+      "title": "Décision de taux",
+      "impact_high": "La {bank} {action} ses taux de {change}bps à {new_rate}%. Impact majeur sur les marchés.",
+      "impact_low": "La {bank} maintient ses taux à {rate}%, conforme aux attentes.",
+      "keywords": ["taux", "banque centrale", "Fed", "BCE", "monétaire"]
+    },
+    "inflation_data": {
+      "title": "Données d'inflation",
+      "impact_high": "Inflation {country} à {rate}%, {vs_expected} les attentes de {expected}%.",
+      "keywords": ["CPI", "inflation", "prix", "consommation"]
+    },
+    "employment": {
+      "title": "Données emploi",
+      "impact_high": "Créations d'emplois {country}: {number}k vs {expected}k attendus.",
+      "keywords": ["NFP", "emploi", "chômage", "travail"]
+    },
+    "gdp": {
+      "title": "Croissance PIB",
+      "impact_high": "PIB {country} Q{quarter}: {rate}% (annualisé), {vs_expected} les {expected}% attendus.",
+      "keywords": ["PIB", "croissance", "économie", "récession"]
+    }
+  }
+}
