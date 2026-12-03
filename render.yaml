@@ -1,9 +1,0 @@
-# Render Blueprint - Trading Content Generator
-# Doc: https://render.com/docs/blueprint-spec
-
-services:
-  - type: web
-    name: trading-content-generator
-    runtime: node
-    buildCommand: npm install
-    startCommand: npm start

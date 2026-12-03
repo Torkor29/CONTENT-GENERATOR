@@ -1,120 +1,17 @@
-# 🚀 Trading Content Generator
+# Studio de création
 
-**Générateur de Contenu Éducatif pour Twitter/X - Trading & Économie**
+Atelier local pour préparer une semaine de scripts TikTok, des posts et un article X à partir de l’actualité ou de notes d’atelier, des extraits courts depuis une transcription, et un storyboard motion design finance (lecture 9:16 dans le navigateur).
 
-Application web pour générer des tweets, threads et articles éducatifs sur le trading et l'économie.
+Un brouillon peut être envoyé vers un salon Discord via un webhook.
 
-[![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-green.svg)](https://nodejs.org/)
-
----
-
-## 🚀 Déploiement sur Render
-
-### 1. Pousser le code sur GitHub
+Le studio ne crée pas de comptes, ne publie pas sur TikTok ou X, et ne découpe pas le fichier vidéo : il travaille sur le texte que tu colles. Les avatars et publicités restent à produire dans tes outils, sur les comptes que tu possèdes, avec une mention lorsque l’image est générée.
 
 ```bash
-# Initialiser Git (si pas déjà fait)
-git init
-
-# Ajouter le remote
-git remote add origin https://github.com/Torkor29/CONTENT-GENERATOR.git
-
-# Ajouter tous les fichiers
-git add .
-
-# Commit
-git commit -m "Initial commit - Trading Content Generator"
-
-# Pousser sur GitHub
-git push -u origin main
-```
-
-Si votre branche s'appelle `master` :
-```bash
-git push -u origin master
-```
-
-### 2. Créer le service sur Render
-
-1. Allez sur [render.com](https://render.com) et connectez-vous
-2. **New** → **Web Service**
-3. Connectez votre repo GitHub : **Torkor29/CONTENT-GENERATOR**
-4. Configurer :
-   - **Name** : `trading-content-generator` (ou au choix)
-   - **Runtime** : Node
-   - **Build Command** : `npm install`
-   - **Start Command** : `npm start`
-   - **Instance Type** : Free
-
-### 3. Variables d'environnement (obligatoire)
-
-Dans **Environment** → **Add Environment Variable** :
-
-| Variable | Valeur | Obligatoire |
-|----------|--------|-------------|
-| `GEMINI_API_KEY` | Votre clé Gemini | Oui (pour l'IA) |
-| `NODE_ENV` | `production` | Automatique |
-
-Obtenir une clé Gemini : [Google AI Studio](https://aistudio.google.com/apikey)
-
-### 4. Déployer
-
-Cliquez sur **Create Web Service**. Render build et déploie automatiquement.
-
-Votre app sera disponible sur : `https://votre-app.onrender.com`
-
----
-
-## 📦 Installation locale
-
-```bash
-# Cloner
-git clone https://github.com/Torkor29/CONTENT-GENERATOR.git
-cd CONTENT-GENERATOR
-
-# Installer
 npm install
-
-# Configurer
 cp .env.example .env
-# Éditer .env et ajouter GEMINI_API_KEY
-
-# Lancer
 npm start
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000)
+Ouvre `http://localhost:3000`.
 
----
-
-## 🔧 Configuration
-
-| Variable | Description | Où la configurer |
-|----------|-------------|------------------|
-| `GEMINI_API_KEY` | Clé API Google Gemini | Render Dashboard / .env |
-| `GROQ_API_KEY` | Alternative Groq (gratuit) | Render Dashboard / .env |
-| `OPENAI_API_KEY` | Alternative OpenAI | Render Dashboard / .env |
-| `PORT` | Port (auto sur Render) | .env local uniquement |
-
----
-
-## 📁 Structure
-
-```
-├── server.js           # API + serveur
-├── package.json
-├── render.yaml         # Blueprint Render
-├── .env.example        # Template config
-├── data/
-│   └── trading-concepts.json
-└── public/
-    ├── index.html
-    ├── css/style.css
-    └── js/app.js
-```
-
----
-
-## 📜 Licence
-
-MIT
+`DISCORD_WEBHOOK_URL` est optionnel. Tu peux aussi coller le webhook dans l’onglet Discord. L’URL doit viser `discord.com` ou `discordapp.com`.
